@@ -1,0 +1,143 @@
+/* ================= PALETA DE CORES PRIMÁRIAS ================= */
+$cor-preto: #000000;
+$cor-branco: #ffffff;
+$cor-cinza: #808080;
+$cor-azul: #3700ff;
+
+/* ================= DOURADO (Gold) ================= */
+$cor-dourado-50: #fffbe6;
+$cor-dourado-100: #fff7cc;
+$cor-dourado-200: #ffeda8;
+$cor-dourado-300: #ffe085;
+$cor-dourado-400: #ffd761;
+$cor-dourado-500: #ffc93c; // Dourado principal
+$cor-dourado-600: #e6b536;
+$cor-dourado-700: #cc9e30;
+$cor-dourado-800: #b38929;
+$cor-dourado-900: #997423;
+
+/* ================= VERDE (Green) ================= */
+$cor-verde-50: #e8f5e9;
+$cor-verde-100: #c8e6c9;
+$cor-verde-200: #a5d6a7;
+$cor-verde-300: #81c784;
+$cor-verde-400: #66bb6a;
+$cor-verde-500: #4caf50; // Verde principal
+$cor-verde-600: #43a047;
+$cor-verde-700: #388e3c;
+$cor-verde-800: #2e7d32;
+$cor-verde-900: #1b5e20;
+$cor-verde-escuro: #0d3410; // Verde escuro
+
+/* ================= VIOLETA / ROXO (Purple/Violet) ================= */
+$cor-violeta-50: #f3e5f5;
+$cor-violeta-100: #e1bee7;
+$cor-violeta-200: #ce93d8;
+$cor-violeta-300: #ba68c8;
+$cor-violeta-400: #ab47bc;
+$cor-violeta-500: #9c27b0; // Violeta principal
+$cor-violeta-600: #8e24aa;
+$cor-violeta-700: #7b1fa2;
+$cor-violeta-800: #6a1b9a;
+$cor-violeta-900: #4a148c;
+$cor-roxo: #6a0dad; // Roxo principal
+
+/* ================= CINZA (Gray) ================= */
+$cor-cinza-50: #fafafa;
+$cor-cinza-100: #f5f5f5;
+$cor-cinza-200: #eeeeee;
+$cor-cinza-300: #e0e0e0;
+$cor-cinza-400: #bdbdbd;
+$cor-cinza-500: #9e9e9e; // Cinza médio
+$cor-cinza-600: #757575;
+$cor-cinza-700: #616161;
+$cor-cinza-800: #424242;
+$cor-cinza-900: #212121;
+
+/* ================= MARROM (Brown) ================= */
+$cor-marrom-50: #efebe9;
+$cor-marrom-100: #d7ccc8;
+$cor-marrom-200: #bcaaa4;
+$cor-marrom-300: #a1887f;
+$cor-marrom-400: #8d6e63;
+$cor-marrom-500: #795548; // Marrom principal
+$cor-marrom-600: #6d4c41;
+$cor-marrom-700: #5d4037;
+$cor-marrom-800: #4e342e;
+$cor-marrom-900: #3e2723;
+$cor-marrom-escuro: #2c1810; // Marrom escuro
+
+/* ================= VERMELHO (Red) ================= */
+$cor-vermelho-50: #ffebee;
+$cor-vermelho-100: #ffcdd2;
+$cor-vermelho-200: #ef9a9a;
+$cor-vermelho-300: #e57373;
+$cor-vermelho-400: #ef5350;
+$cor-vermelho-500: #f44336; // Vermelho principal
+$cor-vermelho-600: #e53935;
+$cor-vermelho-700: #d32f2f;
+$cor-vermelho-800: #c62828;
+$cor-vermelho-900: #b71c1c;
+$cor-vermelho-sangue: #8b0000; // Vermelho sangue
+
+/* ================= ROSA (Pink) ================= */
+$cor-rosa-50: #fce4ec;
+$cor-rosa-100: #f8bbd9;
+$cor-rosa-200: #f48fb1;
+$cor-rosa-300: #f06292;
+$cor-rosa-400: #ec407a;
+$cor-rosa-500: #e91e63; // Rosa principal
+$cor-rosa-600: #d81b60;
+$cor-rosa-700: #c2185b;
+$cor-rosa-800: #ad1457;
+$cor-rosa-900: #880e4f;
+
+/* ================= PRETADO (Dark Black) ================= */
+$cor-pretado-100: #1a1a1a;
+$cor-pretado-200: #141414;
+$cor-pretado-300: #0f0f0f;
+$cor-pretado-400: #0a0a0a;
+$cor-pretado-500: #050505; // Pretado principal
+$cor-pretado-600: #040404;
+$cor-pretado-700: #030303;
+$cor-pretado-800: #020202;
+$cor-pretado-900: #010101;
+
+/* ================= CORES PRINCIPAIS PARA USO RÁPIDO ================= */
+$cor-primaria: $cor-dourado-500;
+$cor-secundaria: $cor-verde-500;
+$cor-terciaria: $cor-violeta-500;
+$cor-sucesso: $cor-verde-600;
+$cor-alerta: $cor-vermelho-500;
+$cor-aviso: $cor-dourado-500;
+$cor-info: $cor-violeta-400;
+
+//Teste
+$cor-1: #c00000;
+$cor-2: #f0f8fd;
+$cor-3: #000000;
+
+/* ================= GRADIENTES PRONTOS ================= */
+$gradiente-dourado: linear-gradient(135deg, $cor-dourado-300, $cor-dourado-700);
+$gradiente-verde: linear-gradient(135deg, $cor-verde-300, $cor-verde-700);
+$gradiente-violeta: linear-gradient(135deg, $cor-violeta-300, $cor-violeta-700);
+$gradiente-vermelho: linear-gradient(135deg, $cor-vermelho-300, $cor-vermelho-700);
+$gradiente-vermelho-preto: linear-gradient(0deg, $cor-vermelho-500, $cor-preto);
+$gradiente-rosa: linear-gradient(135deg, $cor-rosa-300, $cor-rosa-700);
+$gradiente-marrom: linear-gradient(135deg, $cor-marrom-300, $cor-marrom-700);
+$gradiente-dark: linear-gradient(135deg, $cor-cinza-800, $cor-pretado-500);
+$gradiente-luz: linear-gradient(135deg, $cor-cinza-100, $cor-branco);
+$gradiente-branco-vermelho-preto: linear-gradient(0deg, $cor-2, $cor-1, $cor-3);
+
+/* ================= CORES COM TRANSPARÊNCIA ================= */
+$cor-dourado-transparente: rgba(255, 201, 60, 0.15);
+$cor-verde-transparente: rgba(76, 175, 80, 0.15);
+$cor-violeta-transparente: rgba(156, 39, 176, 0.15);
+$cor-vermelho-transparente: rgba(244, 67, 54, 0.15);
+$cor-rosa-transparente: rgba(233, 30, 99, 0.15);
+
+/* ================= SOMBRAS BASEADAS NAS CORES ================= */
+$sombra-dourado: 0 4px 20px rgba(255, 201, 60, 0.3);
+$sombra-verde: 0 4px 20px rgba(76, 175, 80, 0.3);
+$sombra-violeta: 0 4px 20px rgba(156, 39, 176, 0.3);
+$sombra-vermelho: 0 4px 20px rgba(244, 67, 54, 0.3);

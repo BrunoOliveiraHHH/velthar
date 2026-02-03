@@ -1,0 +1,70 @@
+<template>
+  <q-drawer v-model="modelValue" show-if-above :width="280" :breakpoint="700" class="cor-preto">
+    <q-scroll-area class="fit">
+      <q-list padding>
+        <!-- INÍCIO -->
+        <MenuItem
+          :texto="t('menu.inicio')"
+          icone="home"
+          :ativo="rotaAtual === 'home'"
+          @clicar="irPara('home')"
+        />
+
+        <q-separator spaced />
+
+        <!-- USUÁRIO -->
+        <q-item-label header>
+          {{ $t('menu.usuario.titulo') }}
+        </q-item-label>
+
+        <MenuItem
+          :texto="t('menu.usuario.titulo')"
+          icone="people"
+          :ativo="rotaAtual === 'listarUsuario'"
+          @clicar="irPara('listarUsuario')"
+        />
+
+        <!-- Adicione mais itens do menu aqui -->
+      </q-list>
+    </q-scroll-area>
+  </q-drawer>
+</template>
+
+<script setup lang="ts">
+/* ================= IMPORTS ================= */
+import { computed } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+
+import MenuItem from './componentes/MenuItem.vue';
+
+/* ================= PROPS ================= */
+const props = defineProps<{
+  modelValue: boolean;
+}>();
+
+const emit = defineEmits<{
+  'update:modelValue': [value: boolean];
+}>();
+
+/* ================= SETUP ================= */
+const router = useRouter();
+const route = useRoute();
+const { t } = useI18n();
+
+/* ================= COMPUTED ================= */
+const rotaAtual = computed(() => route.name);
+const modelValue = computed({
+  get: () => props.modelValue,
+  set: (value) => emit('update:modelValue', value),
+});
+
+/* ================= FUNCTIONS ================= */
+async function irPara(nomeRota: string) {
+  await router.push({ name: nomeRota });
+  // Fecha o menu lateral em dispositivos móveis
+  if (window.innerWidth < 700) {
+    modelValue.value = false;
+  }
+}
+</script>

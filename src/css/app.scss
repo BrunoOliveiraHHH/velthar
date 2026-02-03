@@ -1,1 +1,142 @@
-// app global css in SCSS form
+@import 'color.scss';
+
+.cor-preto {
+  background-color: $cor-preto;
+}
+
+.cor-vermelho {
+  background-color: $cor-vermelho-500;
+  color: $cor-preto;
+}
+
+.cor-bg-vermelho {
+  background: $gradiente-branco-vermelho-preto;
+  color: $cor-branco;
+}
+
+.cor-bg-teste {
+  background: $gradiente-branco-vermelho-preto;
+  color: $cor-branco;
+}
+
+.item-menu {
+  border-radius: 8px;
+  margin: 4px 8px;
+  transition: background-color 0.2s ease;
+  color: $cor-vermelho-500;
+
+  &:hover {
+    background-color: $cor-vermelho-100;
+  }
+
+  &--ativo {
+    background-color: rgba($cor-preto, 0.2);
+
+    .q-icon,
+    .q-item__label {
+      color: $cor-vermelho-500;
+      font-weight: 600;
+    }
+  }
+}
+
+.seletor-idioma {
+  color: $cor-preto;
+  background-color: $cor-vermelho-500;
+  .q-icon {
+    font-size: 22px;
+  }
+}
+
+.seletor-idioma--ativo {
+  background-color: rgba($cor-azul, 0.15);
+
+  .q-item__label {
+    color: $cor-azul;
+    font-weight: 600;
+  }
+}
+
+.botao-notificacao {
+  background-color: $cor-vermelho-500;
+  color: $cor-preto;
+  .q-icon {
+    font-size: 22px;
+  }
+  &:hover {
+    background-color: $cor-vermelho-100;
+  }
+}
+
+.notificacao--nao-lida {
+  font-style: bold;
+
+  .q-item__label {
+    font-weight: 600;
+  }
+}
+
+.botao-usuario {
+  background-color: $cor-vermelho-500;
+  color: $cor-preto;
+  .q-icon {
+    font-size: 22px;
+  }
+  &:hover {
+    background-color: $cor-vermelho-100;
+  }
+}
+
+.botao-menu {
+  background-color: $cor-vermelho-500;
+  color: $cor-preto;
+  .q-icon {
+    font-size: 22px;
+  }
+  &:hover {
+    background-color: $cor-vermelho-100;
+  }
+}
+
+.botao-login {
+  background: $gradiente-vermelho-preto;
+  color: $cor-branco;
+  font-weight: 700;
+  border-radius: 8px;
+  height: 48px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: $cor-vermelho-400;
+  }
+}
+
+.campo-texto {
+  .q-field__control {
+    background-color: $cor-cinza-100;
+    border-radius: 8px;
+    color: $cor-preto;
+  }
+
+  .q-field__label {
+    color: $cor-vermelho-500;
+    font-weight: 600;
+  }
+
+  input {
+    color: $cor-preto;
+  }
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  background-color: $cor-branco;
+  border-radius: 12px;
+  box-shadow: $sombra-vermelho;
+  padding: 32px;
+
+  .text-center {
+    text-align: center;
+  }
+}

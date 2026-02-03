@@ -2,16 +2,50 @@ import type { RouteRecordRaw } from 'vue-router';
 
 const routes: RouteRecordRaw[] = [
   {
-    path: '/',
-    component: () => import('layouts/MainLayout.vue'),
-    children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
+    path: '/login',
+    name: 'login',
+    component: () => import('pages/LoginView.vue'),
   },
 
-  // Always leave this as last one,
-  // but you can also remove it
+  {
+    path: '/',
+    component: () => import('layouts/MainLayout.vue'),
+    meta: { requiresAuth: true },
+    children: [
+      {
+        path: '',
+        name: 'home',
+        component: () => import('pages/IndexPage.vue'),
+      },
+
+      {
+        path: 'usuario',
+        name: 'usuario',
+        children: [
+          {
+            path: 'listar',
+            name: 'listarUsuario',
+            component: () => import('pages/usuario/ListarUsuario.vue'),
+          },
+          {
+            path: 'cadastrar',
+            name: 'cadastrarUsuario',
+            component: () => import('pages/usuario/CadastrarEditarUsuario.vue'),
+          },
+          {
+            path: 'editar/:id',
+            name: 'editarUsuario',
+            component: () => import('pages/usuario/CadastrarEditarUsuario.vue'),
+            props: true,
+          },
+        ],
+      },
+    ],
+  },
+
   {
     path: '/:catchAll(.*)*',
-    component: () => import('pages/ErrorNotFound.vue'),
+    component: () => import('pages/PaginaNaoEncontrada.vue'),
   },
 ];
 
