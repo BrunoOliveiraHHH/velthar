@@ -57,7 +57,6 @@
     :rows="usuarios"
     :columns="columns"
     :loading="loading"
-    @novo="irCriar"
     @editar="irEditar"
     @excluir="excluirRegistro"
   />
@@ -83,8 +82,8 @@ import { useI18n } from 'vue-i18n';
 
 import TabelaView from 'src/components/TabelaView.vue';
 import UsuarioService from 'src/services/UsuarioService';
-import type UsuarioDTO from 'src/models/usuario/UsuarioDTO';
-import type UsuarioFilter from 'src/models/usuario/UsuarioFilter';
+import type UsuarioDTO from 'src/models/dto/UsuarioDTO';
+import type UsuarioFilter from 'src/models/filter/UsuarioFilter';
 import { enumLabel } from 'src/utlis/EnumLabel';
 
 const router = useRouter();
@@ -137,7 +136,7 @@ const columns: QTableColumn[] = [
     field: 'status',
     format: (val: string) => enumLabel('comum.status', val),
   },
-  { name: 'acoes', label: t('acoes'), field: 'acoes', align: 'right' },
+  { name: 'acoes', label: t('tabela.acoes'), field: 'acoes', align: 'right' },
 ];
 
 /* ===== FILTRO ===== */
@@ -172,10 +171,6 @@ async function carregarDados() {
 }
 
 /* ===== AÇÕES ===== */
-async function irCriar() {
-  await router.push({ name: 'criarUsuario' });
-}
-
 async function irEditar(id: number) {
   await router.push({ name: 'editarUsuario', params: { id } });
 }

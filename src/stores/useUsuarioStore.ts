@@ -1,6 +1,6 @@
 import { defineStore, acceptHMRUpdate } from 'pinia';
 import AutenticacaoService from 'src/services/AutenticacaoService';
-import UsuarioDTO from 'src/models/usuario/UsuarioDTO';
+import UsuarioDTO from 'src/models/dto/UsuarioDTO';
 import { getJwtClaims } from 'src/utlis/JwtUtils';
 
 const TOKEN_KEY = 'token';

@@ -24,7 +24,7 @@ export default {
       desativado: 'Desativado',
       offline: 'Offline',
       banido: 'Banido',
-      excluido: 'Excluido',
+      excluido: 'Excluído',
       bloqueado: 'Bloqueado',
       online: 'Online',
     },
@@ -45,28 +45,33 @@ export default {
     usuario: {
       titulo: 'Usuário',
       listar: 'Listar Usuários',
-    },
-
-    usuarios: {
-      titulo: 'Usuários',
+      cadastrar: 'Cadastrar Usuário',
     },
   },
 
   /* ================= USUÁRIO ================= */
   usuario: {
     titulo: 'Usuários',
-
+    novo: 'Novo Usuário',
+    editar: 'Editar Usuário',
+    subtitulo: {
+      novo: 'Cadastre um novo usuário no sistema',
+      editar: 'Edite as informações do usuário',
+    },
     campos: {
       nome: 'Nome',
       email: 'Email',
-      tipo: 'Tipo de usuário',
+      tipo: 'Tipo de Usuário',
       status: 'Status',
+      senha: 'Senha',
     },
-
     tipos: {
       admin: 'Administrador',
       jogador: 'Jogador',
-      gm: 'Mestre(GM)',
+      gm: 'Mestre (GM)',
+    },
+    foto: {
+      perfil: 'Foto de Perfil',
     },
   },
 

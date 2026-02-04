@@ -29,6 +29,12 @@ const routes: RouteRecordRaw[] = [
           },
 
           {
+            path: 'cadastrar',
+            name: 'cadastrarUsuario',
+            component: () => import('pages/usuario/CadastrarEditarUsuario.vue'),
+          },
+
+          {
             path: 'editar/:id',
             name: 'editarUsuario',
             component: () => import('pages/usuario/CadastrarEditarUsuario.vue'),

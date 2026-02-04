@@ -36,7 +36,7 @@
               outlined
               dense
             />
-            <BotaoLogin :label="t('login.botao')" type="submit" />
+            <BotaoCustom :label="t('login.acoes.entrar')" type="submit" />
           </form>
 
           <!-- Mensagem de erro -->
@@ -58,7 +58,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useUsuarioStore } from 'src/stores/useUsuarioStore';
-import BotaoLogin from 'components/botao/BotaoLogin.vue';
+import BotaoCustom from 'components/botao/BotaoCustom.vue';
 import { useI18n } from 'vue-i18n';
 import BarraRodape from '../components/BarraRodape.vue';
 import SeletorIdioma from '../components/menu/componentes/SeletorIdioma.vue';

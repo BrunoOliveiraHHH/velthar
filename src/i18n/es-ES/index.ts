@@ -45,28 +45,33 @@ export default {
     usuario: {
       titulo: 'Usuario',
       listar: 'Listar Usuarios',
-    },
-
-    usuarios: {
-      titulo: 'Usuarios',
+      cadastrar: 'Cadastrar Usuário',
     },
   },
 
   /* ================= USUARIO ================= */
   usuario: {
     titulo: 'Usuarios',
-
+    novo: 'Nuevo Usuario',
+    editar: 'Editar Usuario',
+    subtitulo: {
+      novo: 'Registre un nuevo usuario en el sistema',
+      editar: 'Edite la información del usuario',
+    },
     campos: {
       nome: 'Nombre',
-      email: 'Correo electrónico',
-      tipo: 'Tipo de usuario',
+      email: 'Correo',
+      tipo: 'Tipo de Usuario',
       status: 'Estado',
+      senha: 'Contraseña',
     },
-
     tipos: {
       admin: 'Administrador',
       jogador: 'Jugador',
-      gm: 'Maestro (GM)',
+      gm: 'Maestro de Juego (GM)',
+    },
+    foto: {
+      perfil: 'Foto de Perfil',
     },
   },
 

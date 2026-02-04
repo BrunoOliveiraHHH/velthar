@@ -1,6 +1,6 @@
 import { useApi } from 'src/composables/useApi';
-import type UsuarioDTO from 'src/models/usuario/UsuarioDTO';
-import type UsuarioFilter from 'src/models/usuario/UsuarioFilter';
+import type UsuarioDTO from 'src/models/dto/UsuarioDTO';
+import type UsuarioFilter from 'src/models/filter/UsuarioFilter';
 import type { Page } from 'src/models/utils/Page';
 
 const baseURL = '/usuarios';

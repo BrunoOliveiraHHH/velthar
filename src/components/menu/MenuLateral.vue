@@ -18,12 +18,22 @@
           :label="t('menu.usuario.titulo')"
           expand-separator
           class="expansion-menu"
+          v-if="isAdmin"
         >
           <MenuItem
             :texto="t('menu.usuario.listar')"
             icone="list"
             :ativo="rotaAtual === 'listarUsuario'"
             @clicar="irPara('listarUsuario')"
+          />
+
+          <q-separator spaced />
+
+          <MenuItem
+            :texto="t('menu.usuario.cadastrar')"
+            icone="add"
+            :ativo="rotaAtual === 'cadastrarUsuario'"
+            @clicar="irPara('cadastrarUsuario')"
           />
         </q-expansion-item>
 
@@ -40,6 +50,7 @@ import { useRouter, useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 
 import MenuItem from './componentes/MenuItem.vue';
+import { useUsuarioStore } from 'src/stores/useUsuarioStore';
 
 /* ================= PROPS ================= */
 const props = defineProps<{
@@ -54,6 +65,7 @@ const emit = defineEmits<{
 const router = useRouter();
 const route = useRoute();
 const { t } = useI18n();
+const usuarioStore = useUsuarioStore();
 
 /* ================= COMPUTED ================= */
 const rotaAtual = computed(() => route.name);
@@ -61,6 +73,7 @@ const modelValue = computed({
   get: () => props.modelValue,
   set: (value) => emit('update:modelValue', value),
 });
+const isAdmin = computed(() => usuarioStore.currentUsuario?.tipoUsuario == 'ADMIN');
 
 /* ================= FUNCTIONS ================= */
 async function irPara(nomeRota: string) {
