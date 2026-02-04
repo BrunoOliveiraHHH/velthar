@@ -18,16 +18,23 @@
 
           <!-- Formulário -->
           <form @submit.prevent="fazerLogin" class="q-gutter-md">
-            <CampoTexto
+            <q-input
+              type="text"
               v-model="usuario"
               :label="t('login.usuario')"
               :placeholder="t('login.placeholderUsuario')"
+              class="campo-texto full-width"
+              outlined
+              dense
             />
-            <CampoTexto
+            <q-input
               v-model="senha"
               type="password"
               :label="t('login.senha')"
               :placeholder="t('login.placeholderSenha')"
+              class="campo-texto full-width"
+              outlined
+              dense
             />
             <BotaoLogin :label="t('login.botao')" type="submit" />
           </form>
@@ -51,7 +58,6 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useUsuarioStore } from 'src/stores/useUsuarioStore';
-import CampoTexto from 'components/campo/CampoTexto.vue';
 import BotaoLogin from 'components/botao/BotaoLogin.vue';
 import { useI18n } from 'vue-i18n';
 import BarraRodape from '../components/BarraRodape.vue';

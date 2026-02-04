@@ -1,54 +1,81 @@
 import { defineStore, acceptHMRUpdate } from 'pinia';
-import AutenticacaoService from '../services/AutenticacaoService';
+import AutenticacaoService from 'src/services/AutenticacaoService';
+import UsuarioDTO from 'src/models/UsuarioDTO';
+import { getJwtClaims } from 'src/utlis/JwtUtils';
 
-interface Usuario {
-  nome: string;
-  token: string;
-}
+const TOKEN_KEY = 'token';
 
 export const useUsuarioStore = defineStore('usuarioStore', {
   state: () => ({
-    currentUsuario: null as Usuario | null,
+    currentUsuario: null as UsuarioDTO | null,
   }),
+
   getters: {
-    isLoggedIn: (state) => !!state.currentUsuario,
-    nomeUsuario: (state) => state.currentUsuario?.nome ?? '',
-    token: (state) => state.currentUsuario?.token ?? '',
+    isLoggedIn: (state): boolean => !!state.currentUsuario,
+    nomeUsuario: (state): string => state.currentUsuario?.nome ?? '',
+    tipoUsuario: (state): string => state.currentUsuario?.tipoUsuario ?? '',
   },
+
   actions: {
     async login(usuario: string, senha: string): Promise<boolean> {
       try {
         const response = await AutenticacaoService.login(usuario, senha);
 
-        localStorage.setItem('token', response.token);
+        localStorage.setItem(TOKEN_KEY, response.token);
 
-        this.currentUsuario = {
-          nome: response.nome,
-          token: response.token,
-        };
+        const claims = getJwtClaims();
+        if (!claims) {
+          throw new Error('Token inválido');
+        }
+
+        this.currentUsuario = this.buildUsuarioFromClaims(claims);
 
         return true;
       } catch (error) {
         console.error('Erro no login:', error);
-        this.currentUsuario = null;
-        localStorage.removeItem('token');
+        this.clearSession();
         return false;
       }
     },
 
     logout(): void {
-      this.currentUsuario = null;
-      localStorage.removeItem('token');
+      this.clearSession();
     },
 
     initFromLocalStorage(): void {
-      const token = localStorage.getItem('token');
-      if (token) {
-        this.currentUsuario = {
-          nome: 'Usuário',
-          token,
-        };
+      const claims = getJwtClaims();
+
+      if (!claims) {
+        this.clearSession();
+        return;
       }
+
+      this.currentUsuario = this.buildUsuarioFromClaims(claims);
+    },
+
+    /* ================= PRIVATE ================= */
+
+    buildUsuarioFromClaims(claims: {
+      nome: string;
+      email: string;
+      tipoUsuario: string;
+      status: string;
+    }): UsuarioDTO {
+      const usuario = new UsuarioDTO();
+
+      usuario.id = 0;
+      usuario.nome = claims.nome;
+      usuario.email = claims.email;
+      usuario.senha = '';
+      usuario.tipoUsuario = claims.tipoUsuario;
+      usuario.status = claims.status;
+
+      return usuario;
+    },
+
+    clearSession(): void {
+      this.currentUsuario = null;
+      localStorage.removeItem(TOKEN_KEY);
     },
   },
 });
