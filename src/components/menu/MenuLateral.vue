@@ -13,16 +13,19 @@
         <q-separator spaced />
 
         <!-- USUÁRIO -->
-        <q-item-label header>
-          {{ $t('menu.usuario.titulo') }}
-        </q-item-label>
-
-        <MenuItem
-          :texto="t('menu.usuario.titulo')"
-          icone="people"
-          :ativo="rotaAtual === 'listarUsuario'"
-          @clicar="irPara('listarUsuario')"
-        />
+        <q-expansion-item
+          icon="people"
+          :label="t('menu.usuario.titulo')"
+          expand-separator
+          class="expansion-menu"
+        >
+          <MenuItem
+            :texto="t('menu.usuario.listar')"
+            icone="list"
+            :ativo="rotaAtual === 'listarUsuario'"
+            @clicar="irPara('listarUsuario')"
+          />
+        </q-expansion-item>
 
         <!-- Adicione mais itens do menu aqui -->
       </q-list>

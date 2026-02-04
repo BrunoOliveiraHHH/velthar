@@ -1,5 +1,5 @@
 import { jwtDecode } from 'jwt-decode';
-import type UsuarioDTO from 'src/models/UsuarioDTO';
+import type UsuarioDTO from 'src/models/usuario/UsuarioDTO';
 const TOKEN_KEY = 'token';
 
 export function getJwtClaims(): UsuarioDTO | null {

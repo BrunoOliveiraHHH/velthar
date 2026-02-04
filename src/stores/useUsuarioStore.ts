@@ -1,6 +1,6 @@
 import { defineStore, acceptHMRUpdate } from 'pinia';
 import AutenticacaoService from 'src/services/AutenticacaoService';
-import UsuarioDTO from 'src/models/UsuarioDTO';
+import UsuarioDTO from 'src/models/usuario/UsuarioDTO';
 import { getJwtClaims } from 'src/utlis/JwtUtils';
 
 const TOKEN_KEY = 'token';
@@ -51,6 +51,25 @@ export const useUsuarioStore = defineStore('usuarioStore', {
       }
 
       this.currentUsuario = this.buildUsuarioFromClaims(claims);
+    },
+
+    initFromToken(): void {
+      const claims = getJwtClaims();
+
+      if (!claims) {
+        this.logout();
+        return;
+      }
+
+      const usuario = new UsuarioDTO();
+      usuario.id = 0;
+      usuario.nome = claims.nome;
+      usuario.email = claims.email;
+      usuario.senha = '';
+      usuario.tipoUsuario = claims.tipoUsuario;
+      usuario.status = claims.status;
+
+      this.currentUsuario = usuario;
     },
 
     /* ================= PRIVATE ================= */

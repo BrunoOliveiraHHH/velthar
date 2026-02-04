@@ -30,14 +30,14 @@
             <q-item-section>
               <q-item-label>{{ nomeUsuario }}</q-item-label>
               <q-item-label caption>
-                {{ $t(`usuario.tipo.${tipoUsuario}`) }}
+                {{ $t(`usuario.tipos.${tipoUsuario}`) }}
               </q-item-label>
             </q-item-section>
           </q-item>
 
           <q-separator />
 
-          <MenuItem :texto="t('acoes.logout')" icone="logout" @clicar="logout" />
+          <MenuItem :texto="t('comum.acoes.sair')" icone="logout" @clicar="logout" />
         </q-list>
       </q-menu>
     </q-btn>
@@ -53,10 +53,12 @@ import SeletorIdioma from './componentes/SeletorIdioma.vue';
 import MenuItem from './componentes/MenuItem.vue';
 import { type Notificacao } from './componentes/BotaoNotificacao.vue';
 import BotaoNotificacao from './componentes/BotaoNotificacao.vue';
+import { useUsuarioStore } from 'src/stores/useUsuarioStore';
 
 /* ================= SETUP ================= */
 const { t } = useI18n();
 const router = useRouter();
+const usuarioStore = useUsuarioStore();
 
 /* ================= EMITS ================= */
 const emit = defineEmits<{
@@ -64,8 +66,8 @@ const emit = defineEmits<{
 }>();
 
 /* ================= MOCK AUTH ================= */
-const nomeUsuario = 'Bruno Oliveira';
-const tipoUsuario = 'admin';
+const nomeUsuario = usuarioStore.nomeUsuario;
+const tipoUsuario = usuarioStore.tipoUsuario.toLowerCase();
 
 /* ================= MOCK NOTIFICAÇÕES ================= */
 const notificacoes: Notificacao[] = [];

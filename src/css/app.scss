@@ -40,6 +40,23 @@
   }
 }
 
+.expansion-menu {
+  border-radius: 8px;
+  margin: 4px 8px;
+  transition: background-color 0.2s ease;
+  color: $cor-vermelho-500;
+
+  &--ativo {
+    background-color: rgba($cor-preto, 0.2);
+
+    .q-icon,
+    .q-item__label {
+      color: $cor-vermelho-500;
+      font-weight: 600;
+    }
+  }
+}
+
 .seletor-idioma {
   color: $cor-preto;
   background-color: $cor-vermelho-500;

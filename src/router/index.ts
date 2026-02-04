@@ -37,6 +37,10 @@ export default defineRouter(function (/* { store, ssrContext } */) {
 
     const requiresAuth = to.matched.some((record) => record.meta.requiresAuth);
 
+    if (token && !usuarioStore.currentUsuario) {
+      usuarioStore.initFromToken();
+    }
+
     if (requiresAuth && (!token || !usuarioLogado)) {
       next({ name: 'login' });
       return;
